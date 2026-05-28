@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeetPick</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <h1>MeetPick</h1>
+      <p>친구들과 가능한 날짜와 시간을 공유하고, 가장 많이 겹치는 시간을 찾으세요.</p>
+    </section>
+
+    <section class="card" id="create-section">
+      <h2>모임 만들기</h2>
+
+      <label>
+        모임 이름
+        <input id="meeting-title" type="text" placeholder="예: 6월 약속" />
+      </label>
+
+      <div class="calendar-header">
+        <button class="secondary small-btn" id="prev-month">이전</button>
+        <h3 id="month-title"></h3>
+        <button class="secondary small-btn" id="next-month">다음</button>
+      </div>
+
+      <div class="calendar-weekdays">
+        <div class="sunday">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="saturday">토</div>
+      </div>
+
+      <div id="calendar-grid" class="calendar-grid"></div>
+
+      <div class="selected-dates-box">
+        <b>선택한 날짜별 시간</b>
+        <p id="selected-dates-text">아직 선택한 날짜가 없습니다.</p>
+        <div id="date-time-settings" class="date-time-settings"></div>
+      </div>
+
+      <button id="create-btn">모임 생성</button>
+      <p class="help-text">모임을 생성하면 공유 링크가 만들어집니다.</p>
+    </section>
+
+    <section class="card hidden" id="meeting-section">
+      <div class="meeting-header">
+        <div>
+          <h2 id="current-title"></h2>
+          <p id="current-info"></p>
+        </div>
+        <button class="secondary small-btn" id="new-meeting-btn">새 모임</button>
+      </div>
+
+      <div class="share-box">
+        <div>
+          <b>공유 링크</b>
+          <p>이 링크를 친구들에게 보내면 같은 모임에 참여할 수 있습니다.</p>
+        </div>
+        <input id="share-link" readonly />
+        <button class="secondary" id="copy-link-btn">링크 복사</button>
+      </div>
+
+      <hr />
+
+      <h3>가능한 시간 입력</h3>
+      <label>
+        이름
+        <input id="participant-name" type="text" placeholder="예: 지성" />
+      </label>
+
+      <div id="slots"></div>
+
+      <button id="submit-btn">제출하기</button>
+      <p class="help-text">같은 이름으로 다시 제출하면 기존 선택이 새 선택으로 바뀝니다.</p>
+
+      <hr />
+
+      <h3>결과</h3>
+      <div id="result-summary"></div>
+      <div id="results"></div>
+    </section>
+
+    <section class="card hidden" id="loading-section">
+      <h2>불러오는 중...</h2>
+      <p>모임 정보를 가져오고 있습니다.</p>
+    </section>
+
+    <section class="card hidden" id="error-section">
+      <h2>문제가 발생했습니다</h2>
+      <p id="error-message"></p>
+      <button id="go-home-btn">처음으로</button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
